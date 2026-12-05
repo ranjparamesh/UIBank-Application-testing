@@ -1,0 +1,319 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="UiBank_CreateLoan" this:UiBank_CreateLoan.in_emailId="emerald.koe@uipath.com" this:UiBank_CreateLoan.in_loanAmount="50000" this:UiBank_CreateLoan.in_loanTerm="3" this:UiBank_CreateLoan.in_yearlyIncome="15000" this:UiBank_CreateLoan.in_age="24" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_loanRate" Type="OutArgument(x:String)" />
+    <x:Property Name="in_emailId" Type="InArgument(x:String)" />
+    <x:Property Name="in_loanAmount" Type="InArgument(x:String)" />
+    <x:Property Name="in_loanTerm" Type="InArgument(x:String)" />
+    <x:Property Name="in_yearlyIncome" Type="InArgument(x:String)" />
+    <x:Property Name="in_age" Type="InArgument(x:String)" />
+    <x:Property Name="out_loanStatus" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1804,3442.4</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>UiBank_CreateLoan_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>System.Reflection</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="UiBank_CreateLoan" sap:VirtualizedContainerService.HintSize="1814.4,3377.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Always" DisplayName="Use Browser Chrome: UiBank" sap:VirtualizedContainerService.HintSize="1752,3265.6" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Always" ScopeGuid="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1718.4,3048.8" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="successMessage" />
+              <Variable x:TypeArguments="x:String" Name="declineMessage" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Products'" sap:VirtualizedContainerService.HintSize="1656,157.6" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/welcome" CvElementArea="1524, 231, 21, 23" CvTextArea="1445, 235, 80, 16" CvTextArgument="Products" CvType="ArrowButton" DesignTimeRectangle="1438, 223, 110, 43" DesignTimeScaleFactor="1" ElementType="Text" FriendlyName="'Products'" FullSelectorArgument="&lt;webctrl id='dropdownMenuLink' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl id='dropdownMenuLink' tag='A' type='' class='nav-link dropdown-toggle text-dark' aaname='Products' check:innerText='Products' /&gt;" Guid="abd8b49c-88dd-4b95-8dc5-70fb3fc1bdaf" InformativeScreenshot="cfdbf0aa1bbcb1327262ac0c6c5bd9b9.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Loans'" sap:VirtualizedContainerService.HintSize="1656,157.6" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/welcome" DesignTimeRectangle="1439, 297, 158, 32" DesignTimeScaleFactor="1" ElementType="Text" FriendlyName="'Loans'" FullSelectorArgument="&lt;webctrl class='dropdown-item' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl class='dropdown-item' tag='A' type='' aaname='Loans' check:innerText='Loans' /&gt;" Guid="bf29aa1c-3320-4862-8ca5-97b5137f3e57" InformativeScreenshot="33a49446684755b66bb71cc9ebb34d1f.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector" Version="V2" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Apply For A Loan'" sap:VirtualizedContainerService.HintSize="1656,157.6" sap2010:WorkflowViewState.IdRef="NClick_3" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/loans" CvElementArea="733, 657, 185, 51" CvTextArea="757, 671, 138, 20" CvTextArgument="Apply For A Loan" CvType="Button" DesignTimeRectangle="736, 656, 182, 50" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Apply For A Loan'" FullSelectorArgument="&lt;webctrl id='applyButton' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl id='applyButton' tag='BUTTON' type='submit' class='btn btn-white btn-xl' aaname='Apply For A Loan' check:innerText='Apply For A Loan' /&gt;" Guid="8c0f3e0e-d2f7-430a-b722-6b585534352f" InformativeScreenshot="4ef43e601ff648c8203f7bff4e740c9e.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Email Address'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="1656,218.4" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Text="[in_emailId]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/loans/apply" CvElementArea="702, 516, 510, 57" CvType="InputBox" DesignTimeRectangle="704, 517, 509, 54" DesignTimeScaleFactor="1" ElementType="InputBox" FriendlyName="'INPUT email'" FullSelectorArgument="&lt;webctrl id='email' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='email' tag='INPUT' type='email' class='form-control uibank-input ng-untouched ng-pristine ng-valid' aaname='' /&gt;" Guid="e34b0976-234b-4b5a-a5c7-1c211c25c7a5" InformativeScreenshot="f19c6c4cdaa146ea6ccbdc6dfe9f76ab.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CvTextArea="702, 499, 153, 15" CvTextArgument="Email Address of Requester" CvType="Text" DesignTimeRectangle="704, 498, 152, 19" ElementType="Text" FriendlyName="'Email Address'" FullSelectorArgument="&lt;webctrl tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='uibank-label' aaname='Email Address of Requester' check:innerText='Email Address of Requester' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Loan Amount Requested'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="1656,218.4" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Text="[in_loanAmount]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/loans/apply" CvElementArea="702, 627, 510, 55" CvType="InputBox" DesignTimeRectangle="704, 627, 509, 54" DesignTimeScaleFactor="1" ElementType="InputBox" FriendlyName="'INPUT amount'" FullSelectorArgument="&lt;webctrl id='amount' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='amount' tag='INPUT' type='number' class='form-control uibank-input ng-untouched ng-pristine ng-valid' aaname='' /&gt;" Guid="59be9038-5403-4460-9cf3-140f1fbbfb17" InformativeScreenshot="4b60334794228f33802142cc6f8cb32b.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CvTextArea="701, 609, 140, 13" CvTextArgument="Loan Amount Requested" CvType="Text" DesignTimeRectangle="704, 608, 137, 19" ElementType="Text" FriendlyName="'Loan Amount Requested'" FullSelectorArgument="&lt;webctrl aaname='Loan Amount Requested' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Loan Amount Requested' tag='LABEL' type='' class='uibank-label' check:innerText='Loan Amount Requested' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAI0AAAAXCAYAAAA2o8yAAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAUuSURBVGhD7VhdSxtbFPVX3F/iPxD6A3z0yb71Qbi+CHmKL8UiFAoFpSBeENqXQqBQX6RBCBaEiiAKQkQICoGUgASEcON87LvW+ZozyWSSKZdbuZzAgpnZ5+zPdfbZuvD04g8JCKiCQJqAygikCaiMQJqAygikCaiMQJqAmYg2Xkq8sejeM9LsfJO0901i+/5fo9aQdDiQtJE592xwcCjp961CWdL+W2Ro8PhT0mZNooJ1vxdbknQOf7m28cVA5GLTvWek+XCCoE+KFa+tSLz9Ksc2C8VCyKI1s66+lO3h8+qy3mu/T0F8+lNkhMTff8olPapr3Tk7lJXpLfKX618vF+p+erEo0euXEq3qb/G2fnb7WnciXSTd/26Q3IukR/o52ngnKfKbHi9na6yfY7ZzMhXDkkTbK3qNn0eFzD/7zeZjsibU49vjXpBe7iQZW69j9XLqwc9DRdIsophI2AgdoHOjT1N73zkTn6PQMRTeQ/aINfd4R9HV3iN+w8nj9w50xCJyvjmZOIV1SR+YfHSbGMHVMhmLIn3sH9yhE8JWDJ0NrPP1tnczn6b5WxBfVvBN6MPaPvT3byTt43l0I0kdMnbgEWzE+DaEDzvZ/rwODZXgzr56jj7CJvchPySTPJxpnZTtUcbYaA/C20u8wCb1MHc2jwr0DzF94POyJBc8YMiDjf/KxF/7pH3tGXt9dpca8gYf+EM+0tMadKxL0sW3R8TDmsHHtGU75Aq6EuM3+eWaLpTNTZqDMxi6lMSdbjjA4vIkUTbyZDTWg2M+aWLI7emok+0IdNuu90DbwzPYXtRF8E6qIs2tJSqS/R1B8tSY5D/VSTSjt8zfmaSB2h/rRgY/rpG42139PlHEDD5p8p1mFwVE4vfsyQahSagrXnNbuIpRqC9ZN4nYzeYhzWeQi3G4TqgJnx7gmfu6DZMrEOMaJFX5BpmsbiBmDt06gDkc6cMaHcOPB4wpTj9iGsK1eUkz3pYIFRwCKpQ1tUy9l56WPOIrFEglEzq+ICm9QxfQ+Eme9DPTW+bvbNKM+eb7P4M06lpV3Qg67ExDe3xHx3NgB6MPBb48raJwc5BGxcjT7+kVW1TXac5ASHR1d53lSaN8fvD8Mh2LuVA5aeavvPG8lpPmHIuv37l3QhWhA9JMk01N9DTS8NQxUBMA26XXkSqRpsTfyX3oJt1/hzRKBwtGktjOsgN7OL1psyGJj68oJmXorLaICjV24jlIwxi7J3mdxJ7tzphp/tqXtM0rDPrUVT9Gmg5S3B7bT7zVsrSVdXq1nl13XtLo04K29cYkYg0FZivkXziFMjhTlTQfcaU8so3qoYxQQZmrogppSv3lX2fiFVVdlxVI47dzD75/iqBs7UpGnbB9tGLWclZAwX8w+ZRhXxNDqJItodtCZgvLa5Zx2PmHOaLvNkY7b3FtHYTg7EhCHdNn6yfy2IeNBp9JGugznSdiPAPk0L5zvuK1/qeRoR6xueKjN7z+YX4qafjj8GgGSHUPf8V1wU38xoHp1A6zkLVgwMrYMi+qdhqc9lvsd7OEgSKSJkYl0pT6a5JqZYNLXBdzkuYt73zuQ4ylg7AhQ0sTJXqPfRywaU/9ZYjB1BbqPUjLDquuNtg+PfG6gRl21fAN9OCrH2MTvnGf0euGWM43HHrtdcl/oSh7ZvDlWjUIg8CsldMB0n32yE2Zn6c2CF1ImoDfjPwV8pwRSPNsEEgTUBmBNAH/YwTSBFRGIE1AZQTSBFSGI83CwkJAwHzwSRN+4Tf7J/IPwsd9dhafrscAAAAASUVORK5CYII=" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NSelectItem DisplayName="Select Item 'Loan Term'" sap:VirtualizedContainerService.HintSize="1656,157.6" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="[in_loanTerm]" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Version="V3">
+              <uix:NSelectItem.Items>
+                <scg:List x:TypeArguments="x:String" Capacity="5">
+                  <x:String>Select your loan term</x:String>
+                  <x:String>1</x:String>
+                  <x:String>3</x:String>
+                  <x:String>5</x:String>
+                  <x:String>10</x:String>
+                </scg:List>
+              </uix:NSelectItem.Items>
+              <uix:NSelectItem.Target>
+                <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/loans/apply" CvElementArea="704, 686, 510, 56" CvType="InputBox" DesignTimeRectangle="704, 687, 509, 54" DesignTimeScaleFactor="1" ElementType="DropDown" FriendlyName="'Select your loan term'" FullSelectorArgument="&lt;webctrl id='term' tag='SELECT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='term' tag='SELECT' type='number' class='form-control uibank-input select-color ng-untouched ng-pristine ng-invalid' aaname='' /&gt;" Guid="585eb927-7419-4ddb-b8c1-2543c035a2b5" InformativeScreenshot="81e8c2334e49482254638e743ca444f6.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector" Version="V2" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CvTextArea="701, 669, 61, 12" CvTextArgument="Loan Term" CvType="Text" DesignTimeRectangle="704, 668, 58, 19" ElementType="Text" FriendlyName="'Loan Term'" FullSelectorArgument="&lt;webctrl aaname='Loan Term' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Loan Term' tag='LABEL' type='' class='uibank-label' check:innerText='Loan Term' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAD4AAAAXCAYAAABTYvy6AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAI6SURBVFhH7VU9axtBENWvyC/xPxDoB6h0JXUu1BpUnZqQIDC4ijCEFC7cBFTFjbEICBUugkDYYIgICAkMFoIgEJic7+Plze6t7nR3lgufq72Dx+3uzLydNzu3V3mufYCNKIXbhlK4bSiFP3+5Rvh4DT9hfH+0uec/4GkX4U07x7dYxMLPRsBmlC+8dQi/ewT/+CBj846byua1Ij+nGsfIuFHXsWb9BQQLILzKrhv+nb2T3Ob9sQ6vVoUnvmocxTucd5vwGjGn4BXhB/Bv5oC7Rjib6hP5/S0ipW28BPw1sKBtQ58F54sLHXsla0uEsj4jhw9g3NkmlEZWeB3BhHwuOUz8XU/HC/dqijDKR+X+RN91lItL31kfgeQnfiv6kSc4i/n3Cz//RcJbBHKaMm+wNf8ywZ91bXMTttohgkdumBTu024q7VwiBEV0jf8uMsK/3+p8THyjwyLyMzjnWHHPETiRTXIX7hPj22NRuHR/Gh/ShEX509N2Yq9w5TzpbOcCb8jqU1yubaBtai7JmbGCJM7TT1Q9ibRwxb+Zq04zgIiRPYX7oR93T07umUKm8tkvfMzNWbWtD6GEzyj8JVtRwoX/YYRgwJZN4iu7Lc1dtHC1Ji31ObpYWp90u/U5z7WlWv0NwhW/O43b2blgPNtZ4gsXLo/5rcilId/GD35rcrHImi+/GnNB0TYkmbFJW06KO3HFPyCHG+XDdzhsx5dbYcItQyncNpTCbUMp3DZshVcqFbuQFG7PA/wHGCMhKTvaRZMAAAAASUVORK5CYII=" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NSelectItem.Target>
+            </uix:NSelectItem>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Current Yearly'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="1656,218.4" sap2010:WorkflowViewState.IdRef="NTypeInto_3" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Text="[in_yearlyIncome]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/loans/apply" CvElementArea="704, 780, 508, 56" CvType="InputBox" DesignTimeRectangle="704, 781, 509, 54" DesignTimeScaleFactor="1" ElementType="InputBox" FriendlyName="'INPUT income'" FullSelectorArgument="&lt;webctrl id='income' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='income' tag='INPUT' type='number' class='form-control uibank-input ng-untouched ng-pristine ng-valid' aaname='Current Yearly Income (Before Taxes)' /&gt;" Guid="481d7f1c-4eb4-4a54-b7be-cf6474b8ee6a" InformativeScreenshot="f347693bbb6eb26e26853b3685829c06.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CvTextArea="701, 761, 210, 15" CvTextArgument="Current Yearly Income (Before Taxes)" CvType="Text" DesignTimeRectangle="704, 762, 209, 19" ElementType="Text" FriendlyName="'Current Yearly'" FullSelectorArgument="&lt;webctrl aaname='Current Yearly Income (Before Taxes)' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Current Yearly Income (Before Taxes)' tag='LABEL' type='' class='uibank-label' check:innerText='Current Yearly Income (Before Taxes)' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Age'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="1656,218.4" sap2010:WorkflowViewState.IdRef="NTypeInto_4" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Text="[in_age]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/loans/apply" CvElementArea="703, 686, 510, 56" CvType="InputBox" DesignTimeRectangle="704, 687, 509, 54" DesignTimeScaleFactor="1" ElementType="InputBox" FriendlyName="'INPUT age'" FullSelectorArgument="&lt;webctrl id='age' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='age' tag='INPUT' type='number' class='form-control uibank-input ng-untouched ng-pristine ng-valid' aaname='Age' /&gt;" Guid="8860a5a3-2880-40ab-9485-ccc383f0732c" InformativeScreenshot="b51ba2469111bc18d7e123437f87dc20.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CvTextArea="701, 670, 25, 13" CvTextArgument="Age" CvType="Text" DesignTimeRectangle="704, 668, 22, 19" ElementType="Text" FriendlyName="'Age'" FullSelectorArgument="&lt;webctrl aaname='Age' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Age' tag='LABEL' type='' class='uibank-label' check:innerText='Age' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAABoAAAAXCAYAAAAV1F8QAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAHbSURBVEhL7ZM9S0JhFMf9FH2CPkH4DYL2HKVBtwaHlsDpuoQSBEFQBNEQ1HinWiIJoiBQAjEIEkEUHCIQIYjsefn3f+771YxSbFL4g5xznvM7bzch1pYQaHURnysLM9H/gb4zzkJz0MT6BlSE7n1A320M2afTKMiuA4MP4O0WcthHCWsdcjsLkeH/zSzkZjL0Z1L00b+Vgoi8MRoCJaGaAO7PoN/Z1UnUl4ZqsYBBH7rVZiFt6G4fqBUcvzi9BST9nQY0zehVoazwfRyUIUC2ofILkDVGPxYDn7hm8t4VJDtxY3dZDBM6oANoU8CR311y5H0M5CTr2m7bO1fAO6vyfKoD6HJkTJSTzIAOTTemU3bj6zU+/ggoBdU1LfvBhEomt12/avH/TcqL9WxPTGZA+wQNOMqyDRXVeSHYVQjKX0CDYzPL9PXwAjSPnWBx2WCFVcicGy9KNsfsj64A/cadXqbdXM4+2W3F3Z9RAJKVMKlvc+ENKGcvfFxzuwQPBf069LM3OsaKPYIJc3zmajsX4T6p+DH8pFwa0lqO2YIdRWzj9HvQSZWVsruSdxAWL5SVxz+B8fo9yJxsmXsyozOjMVdWzo98mOP0B9B0moMmVgBKJBKzVRQ0ux/wBYHIBaJWxWPIAAAAAElFTkSuQmCC" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Submit Loan Application'" sap:VirtualizedContainerService.HintSize="1656,157.6" sap2010:WorkflowViewState.IdRef="NClick_4" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/loans/apply" CvElementArea="833, 737, 248, 50" CvTextArea="857, 752, 201, 20" CvTextArgument="Submit Loan Application" CvType="Button" DesignTimeRectangle="836, 737, 245, 50" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Submit Loan Application'" FullSelectorArgument="&lt;webctrl id='submitButton' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl id='submitButton' tag='BUTTON' type='submit' class='btn btn-white' aaname='Submit Loan Application' check:innerText='Submit Loan Application' /&gt;" Guid="6e95d46b-4a44-416a-bc5c-c15177780e21" InformativeScreenshot="73f8350640fbf85aa2f983d13fdb116c.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NCheckState DisplayName="Check App State 'Congrats!'" sap:VirtualizedContainerService.HintSize="1656,912" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Version="V3">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="496,395.2" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NGetText DisplayName="Get Text '9% APR'" sap:VirtualizedContainerService.HintSize="433.6,157.6" sap2010:WorkflowViewState.IdRef="NGetText_2" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" TextString="[out_loanRate]" Version="V3">
+                    <uix:NGetText.Target>
+                      <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/loans/result/65435f449743654ba0ae9578/9/true" CvTextArea="925, 572, 87, 23" CvType="AnyWordGroup" DesignTimeRectangle="373, 571, 1192, 29" DesignTimeScaleFactor="1" ElementType="Text" FriendlyName="'9% APR'" FullSelectorArgument="&lt;webctrl id='rate' tag='H4' /&gt;" FuzzySelectorArgument="&lt;webctrl id='rate' tag='H4' type='' class='text-black' /&gt;" Guid="17e7e2e8-0676-4083-b102-22701fda837a" InformativeScreenshot="16e5545a3a372b209e1ac5085b6bdc15.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive" />
+                    </uix:NGetText.Target>
+                  </uix:NGetText>
+                  <Assign sap:VirtualizedContainerService.HintSize="433.6,82.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[out_loanStatus]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">Approved</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="1107.2,693.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NCheckState DisplayName="Check App State 'Sorry, at'" sap:VirtualizedContainerService.HintSize="1044.8,578.4" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="c11dfe7f-4539-4af8-8e06-fd80e3fdfd1d" Version="V3">
+                    <uix:NCheckState.IfExists>
+                      <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="496,320" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign sap:VirtualizedContainerService.HintSize="433.6,82.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[out_loanRate]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[string.Empty]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign sap:VirtualizedContainerService.HintSize="433.6,82.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[out_loanStatus]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">Declined</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </uix:NCheckState.IfExists>
+                    <uix:NCheckState.IfNotExists>
+                      <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="496,197.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign sap:VirtualizedContainerService.HintSize="433.6,82.4" sap2010:WorkflowViewState.IdRef="Assign_4">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[out_loanStatus]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">Declined</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </uix:NCheckState.IfNotExists>
+                    <uix:NCheckState.Target>
+                      <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/loans/result//0/false" DesignTimeRectangle="373, 362, 1192, 115" DesignTimeScaleFactor="1" ElementType="Text" FriendlyName="'Sorry, at'" FullSelectorArgument="&lt;webctrl tag='H1' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='H1' type='' class='text-center text-white header' aaname='Sorry, at this time you have not been approved for a loan.' check:innerText='Sorry, at this time you have not been approved for a loan.' /&gt;" Guid="9121fc9c-40a1-438f-a4f0-f7258d6cd892" InformativeScreenshot="4acc189d3d5c395e8561ea657cbf8fde.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector" Version="V2" Visibility="Interactive" />
+                    </uix:NCheckState.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </uix:NCheckState>
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="https://uibank.uipath.com/loans/result/654361209743654ba0ae957a/9/true" CvTextArea="844, 369, 246, 52" CvTextArgument="Congrats!" CvType="Text" DesignTimeRectangle="373, 362, 1192, 58" DesignTimeScaleFactor="1" ElementType="Text" FriendlyName="'Congrats!'" FullSelectorArgument="&lt;webctrl tag='H1' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='H1' type='' class='text-center text-white header' aaname=' Congrats! ' check:innerText='Congrats!' /&gt;" Guid="88b8d669-6da6-45f4-ada4-2a90602c184f" InformativeScreenshot="6272b44503284b4a813886bcd4ac61a1.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='UiBank' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CvTextArea="510, 431, 912, 38" CvTextArgument="You've been approved for a loan with UiBank!" CvType="Text" DesignTimeRectangle="373, 428, 1192, 48" ElementType="Text" FriendlyName="'You've been'" FullSelectorArgument="&lt;webctrl idx='2' tag='H1' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' tag='H1' class='text-center text-white' aaname=' You&amp;apos;ve been approved for a loan with UiBank! ' check:innerText='You&amp;apos;ve been approved for a loan with UiBank!' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAAJkAAACZCAMAAAALgmiIAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABgUExURf/////5+P/z8P7u6f7o4v7i2v7c0/7WzP7Rxf3Lvf3Ftv2/r/25p/2zoPyumfyokfyiiv2dhP2XfPyMbvyGZvyAX/x6WPx1UftvSftpQvtjO/tdM/tXLPpSJfpMHfpGFiDugfMAAANRSURBVHhe7ZvrkqIwEEZRvLDehnVUvA15/7ecAB9COonaVcnGrerzZ2Y6SB8hJAF6svJTydSnImZ8xIyPmPERMz5ixkfM+IgZH2q2x+ooAd9QANRsliWjgAIQszcQMz5ixkfM+IgZHzHjk9xsWkzwGyGt2fbUZjlt8feYlGbzM7IodZ4jNpDQbFsjScsXog/SmS0MMaWWiPckM5tckKLnSq6EZGZfyDBAzmcys6H399zQApKZ/SDDCDNZKrMcCcYUaOtgmS0LkyniPubYrmc0aJG8LRu0dbDMboj2mF/ShtzMqm/ENQuExvxBW0cqs4yMZg3miJbMjA5nSv2YA1oysz1iAwe0gGRmU7qznxwtIJkZzUyuzJRmZH4i5zKpWba8Iq5nJnPEaEhplk12x0buetw5VtxJzVoW+ElJb+ZDzFrETMw6xEzzSlvMWsRMzDrETCNmTsRMzICYtYiZmHWImUbMnIiZmAExaxEzMet4bjY8v++grz0o/86sQrSHa7ZHvCWo2RHRnhJxH/SbGNsHNaM745oZ5T9BzUpEe+jOKE/7ZVAzWv1xQdzDFJs9MK7loGYbRHtqT+kYIPsmL8qDmq0QfeB7m9Wxw1YPjLe+Qc2s02OVZhl0ZW8DZnlNUDOrYOCKuJOcFj6YucOaWQUDtGhsjHUyzYE5rBm9BOy33wNWgRnZWVizGcIDK7TY0MGPVnGFNbNWG+ruGzjmVnkNSR3YzK5MubgLqmbWd6CHN7CZfTrdag4xOmEENrOWG5rbGm0D2zvaRuzQ1hPazFU3ps6rcW+brOlM3mB1yNBmjuqshvq4KYpFtiiKHR35AT1k4c2sufM9aqs3BjezloPvYR2yCGa5o3e/hKbVhDejH3kHWvncEMHMnndeUds19nHM2F3NOblGMZt6RgY3tT0SN0Qxs3f7hLtnDRfJzFFE7+FCSj4fxDLL1o4iYgcH7+1VNLMs3792q548LYpnppc6L3rb+elTrJhmeuVx8B+3k38h3hLXTLP861h9XPfGushJdDNNvi7LU1Xp+fRWVcey3PguR4MV/iO+hx7iEGZxEDM+YsZHzPiIGR8x4yNmfMSMj5jx+W/NzlUyyO0FNfscxIyPmPERMz5ixkfM+HyqmVK/YWzC+DlRlekAAAAASUVORK5CYII=" InformativeScreenshot="0b7211f363235e600696e105b7750d17.jpg" Selector="&lt;html app='chrome.exe' title='UiBank' /&gt;" Title="UiBank" Url="https://uibank.uipath.com/welcome" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
